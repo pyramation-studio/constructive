@@ -8,6 +8,8 @@
  */
 export interface CleanTable {
   name: string;
+  /** Description from PostgreSQL COMMENT (smart comments stripped) */
+  description?: string;
   fields: CleanField[];
   relations: CleanRelations;
   /** PostGraphile inflection rules for this table */
@@ -110,7 +112,13 @@ export interface ForeignKeyConstraint extends ConstraintInfo {
  */
 export interface CleanField {
   name: string;
+  /** Description from PostgreSQL COMMENT (smart comments stripped) */
+  description?: string;
   type: CleanFieldType;
+  /** Whether the column has a NOT NULL constraint (inferred from NON_NULL wrapper on entity type field) */
+  isNotNull?: boolean | null;
+  /** Whether the column has a DEFAULT value (inferred by comparing entity vs CreateInput field nullability) */
+  hasDefault?: boolean | null;
 }
 
 /**
